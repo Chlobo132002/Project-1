@@ -1,0 +1,193 @@
+---
+title: "project1-Smith"
+author: "Chloe Smith"
+format: docx
+editor: visual
+---
+## R and Health Science - Project 1
+
+```{r}
+library(tidyverse)
+library(gapminder)
+```
+
+```{r}
+morocco_df <- gapminder %>%
+  filter(country == "Morocco")
+
+us_df <- gapminder %>% 
+  filter(country == "United States")
+```
+
+## Introduction
+
+For this project, I am examining Morocco, a country in North Africa. Morocco is particularly meaningful to me because I visited in October 2023 as part of my Global Health and Policy Development Study Abroad program. During that time, we toured mosques, analyzed their architecture, and visited several non-governmental organizations that provided rehabilitation, environmental health, maternal health, and workforce development services. These experiences sparked my curiosity about how broader structural and development factors influence population health over time.
+
+While abroad, I noticed many cultural differences, but I was especially attentive to infrastructure and public health systems. For example, there was a clear emphasis on bottled water consumption for visitors, which raised questions about water safety and sanitation systems. I also observed variation in transportation systems, urban organization in Rabat, and the presence of NGOs working to address social and health disparities. These experiences led me to wonder how Morocco’s population health has evolved over time and how those trends compare to the United States.
+
+In this project, I will explore life expectancy trends in Morocco and compare them to those of the United States. I will also examine economic indicators, such as GDP per capita, to better understand how development patterns may relate to changes in population health. Through descriptive statistics and visualizations, this exploratory analysis aims to contextualize Morocco’s health trajectory within a broader global framework.
+
+
+## Extracting Moroccan Database
+```{r}
+morocco_df <- gapminder %>%
+  filter(country == "Morocco")
+
+morocco_df
+```
+## Descriptive Statistics for Morocco
+
+```{r}
+mean_lifeExp <- mean(morocco_df$lifeExp)
+sd_lifeExp <- sd(morocco_df$lifeExp)
+n_years <- length(unique(morocco_df$year))
+
+```
+Between 1952 and 2007, life expectancy in Morocco was observed in 5-year intervals 12 times. Over this period, the meal life expectancy was 57.6, with a standard deviation of 9.8. indicating gradual improvement over time.
+
+## Evaluating Moroccan Life Expectancy over Time
+
+```{r}
+morocco_df <-gapminder %>%
+  filter(country=="Morocco")
+
+morocco_df %>%
+  ggplot(aes(x = year, y= lifeExp))+ 
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Life Expectancy in Morocco Over Time",
+    x = "Year",
+    y = "Life Expectancy (years)"
+  ) +
+  theme_minimal()
+```
+The figure above shows a clear and steady increase in life expectancy in Morocco between 1952 and 2007. Life expectancy continues to rise from the low 40s in the early 1950s to over 70 years by 2007. This reflects substantial improvements in population health across the observed period. The most significantly visual gains show between the 1970s and 1990s, which can insinuate accelerated progress during this particular timeframe. 
+
+From a public health perspective, this upward trend may reflect improvements in infrastructure development, sanitatoin, increased healthcare improvements and broader socioeconomic conditions. An improvement would be to evaluate life expectancies comparing urban and rural regions or different socioeconomic groups. Such improvements in larger urban centers may mask poorer outcomes in rural regions, limiting our ability to assess national inequalities.
+
+
+## Evaluating Morocco GDP per capita vs Life Expectancy
+```{r}
+morocco_df <-gapminder %>%
+  filter(country=="Morocco")
+
+morocco_df %>%
+  ggplot(aes(x = gdpPercap, y = lifeExp)) + 
+  geom_point() +
+  scale_x_log10()
+  labs(
+    title = "Life Expectancy vs GDP per Capita in Morocco",
+    x = "GDP per Capita (log scale)",
+    y = "Life Expectancy (year)"
+  ) +
+  theme_minimal()
+```
+The scatterplot suggests a strong positive association between GDP per capita and life expectancy in Morocco, indicating that as economic development increased over time, population health outcomes also improved. Although there's a slight dip in GDP in ealrier years, the overall pattern shows that increases in economic productivity are accompanied by increases in life expectancy. GDP per capita rises from approximately 1,500 to over 3,500 (log scaled), as life expectancy increases from the low 40s to 70 years.
+
+Ecomonic development may be closely linked to improvements in population health. However, this observational analysis doesn't establish causation or address country disparities.
+
+## Comparative analysis: United States
+
+## Extracting United States Database
+
+```{r}
+us_df <- gapminder %>%
+  filter(country == "United States")
+
+us_df
+```
+
+
+## Descriptive Statistics for United States
+```{r}
+mean_lifeExp <- mean(us_df$lifeExp)
+sd_lifeExp <- sd(us_df$lifeExp)
+n_years <- length(unique(us_df$year))
+
+```
+Between 1952 and 2007, life expectancy in the United States was measured at 12 time points in five-year intervals. Over the 55 year period, the mean life expectancy was 73.4 with a standard deviation of 3.4. This indicates steady improvements over time similarly to Morocco, but with less variability.
+
+
+## Evaluating American Life Expectancy over Time
+
+```{r}
+us_df <-gapminder %>%
+  filter(country=="United States")
+
+us_df %>%
+  ggplot(aes(x = year, y= lifeExp))+ 
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Life Expectancy in the United States Over Time",
+    x = "Year",
+    y = "Life Expectancy (years)"
+  ) +
+  theme_minimal()
+```
+Life expectancy in the United States increased steadily between 1952 and 2007. Long-term mortality trends in the United States have documented steady improvements across decades, although gains have slowed in recent periods (CDC, 2023 ) The plot shows a gradual upward trend that rises from the high 60s in the early 1950s to over 78 yeas by 2007. Unlike Morocco, who experienced sharper gains over time, the United States portrays more incremental improvement, likely due to the high baseline life expectancy within 1952. 
+
+Steady gains may be associated with medical technology advancements, expanded healthcare service access, improved sanitation, vaccination programs and chronic disease management. However, this dataset does not capture disparities by race, socioeconomic status, or geographic region. 
+
+## Evaluating United States GDP per capita vs Life Expectancy
+```{r}
+us_df <-gapminder %>%
+  filter(country=="United States")
+
+us_df %>%
+  ggplot(aes(x = gdpPercap, y = lifeExp)) + 
+  geom_point() +
+  scale_x_log10()
+  labs(
+    title = "Life Expectancy vs GDP per Capita in the United States",
+    x = "GDP per Capita (log scale)",
+    y = "Life Expectancy (year)"
+  ) +
+  theme_minimal()
+```
+The scatterplot demonstrates a clear positive association between GDP per capita and life expectancy in the United States from 1952 to 2007. As GDP per capita increases over time, life expectancy also rises in a steady pattern. Compared to Morocco, the U.S. begins at. amuch higher level for income and life expectancy, showing a more gradual relationship. The pattern suggests that economic growth assist with approved healthcare access, infrastructure, education & public health systems, all contributing to longer life expectancy. Again, the association does not mean causation and doesn't account for income inequality. 
+
+## Direct Comparison
+
+Across the 1952-2007 period, both Morocco and the United States experienced life expectancy increases, but the levels of change differed significantly. Morocco's mean life expectnacy over this period was 57.6 years (SD = 9.8), while the United States had a higher mean expectancy of 73.4 years (SD = 3.4). The United States began the period  with a life expectancy already near 68 years, while Morocco began in the low 40s.
+
+Morocco demonstrated a steeper overall increase across the 52 year-period, reflecting substantial public health improvement over time. These improvements align with documented structural reforms, infrastructure development and persistent equity challenges observed within Morocco during the late 20th century (World Bank, 1997; Int J Equity Health, 2006; BMC Res Notes, 2012). The United States showed more gradual increases in contrast, likely reflecting a country that already had undergode earlier transitions in epidemiology and infrastructure (Omran, 1971). The gap between the countriesnarrowed over time, but didn't close entirely by 2007.
+
+While evaluating GDP per capita in relation to life expectancy, both countries showed a positive association between longer life expectancy and econmic growth. The United States maintained significantly higher GDP per capita levels throuhgout the period. This suggests that economic development is associated with improve population health (Preston, 1975), but baseline infrastructure, healthcare systems and political context also play critical roles.
+
+## Data Quality & Limitations
+
+The data are presented at the national level, not accounting for internal country disparities. Rural vs urban differences, socioeconomic inequalities, gender differences and regional healthcare access aren't captured within the dataset. National averages may mask substantial inequities as a result (Int J Equity Health, 2006; BMC Res Notes, 2012).
+
+Life expectancy is a summarizing measurement and doesn't provide specific  information about causes of death, quality of life or disease burdens. Data doesnt include direct healthcare access, infrastructure development, sanitation or education measurements, which are all crucial determinants of health (Cureus, 2024).
+
+Finally, GDP per capita is an average measure that doesn't reflect income distribution within a country. All populations may not benefit from economic growth equally, which means that the measurement does not necessarily translate neatly into improved health outcomes.
+
+
+## Reflection
+
+From experiencing both countries for myself, these datasets and evaluations make sense to me; it makes sense for Morocco to have more dramatic growth trends financially and health-wise compared to the United States, with historical context of progressional advancement. 
+
+The slow growth after 1980 was not surprising either; especially as many advancements had already taken place within previous decades, and are highlighted within the United States to this day.
+
+In the future, I would implement socidemographic components to have a more precise picture of why the gapminder set reflects the data it does.
+
+
+## References
+
+Abdesslam, B. (2012). Evolution of rural–urban health gaps in Morocco: 1992–2011. BMC Research Notes, 5, 381. https://doi.org/10.1186/1756-0500-5-381
+
+Boutayeb, A. (2006). Social inequalities and health inequity in Morocco. International Journal for Equity in Health, 5, 1. https://doi.org/10.1186/1475-9276-5-1
+
+Harroui, W., Belyamani, L., Zentar, A., Lekhal, B., & Obtel, M. (2024). The new reform of the national health system in Morocco: An opportunity to meet the challenges and improve the practice of anesthesiology. Cureus, 16(4), e57841. https://doi.org/10.7759/cureus.57841
+
+Murphy, S. L., Kochanek, K. D., Xu, J. Q., & Arias, E. (2024). Mortality in the United States, 2023 (NCHS Data Brief No. 521). National Center for Health Statistics. https://doi.org/10.15620/cdc/170564
+
+Omran, A. R. (1971). The epidemiologic transition: A theory of the epidemiology of population change. The Milbank Memorial Fund Quarterly, 49(4), 509–538.
+
+Preston, S. H. (1975). The changing relation between mortality and level of economic development. Population Studies, 29(2), 231–248. https://doi.org/10.1080/00324728.1975.10410201
+
+World Bank. (1997). Kingdom of Morocco: Country assistance review (Report No. 16326-MOR). Operations Evaluation Department.
+
+World Health Organization. (2026). Morocco: Health data overview. https://data.who.int/countries/504
